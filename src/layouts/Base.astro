@@ -5,10 +5,10 @@ import Head from "../components/Head.astro";
 
 <!doctype html>
 <html lang="en">
-  <Head />
+  <Head {...Astro.props} />
   <body>
     <Background />
-    <main>
+    <main class="overflow-x-clip">
       <slot />
     </main>
   </body>

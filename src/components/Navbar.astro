@@ -1,15 +1,25 @@
----
-import { Image } from "astro:assets";
-import logo from "../assets/logo.png";
----
-
-<div
-  class="relative left-1/2 my-10 inline-block -translate-x-1/2 rounded-full border bg-gray-500/25 p-8 text-center text-lg font-bold text-white shadow-lg backdrop-blur-xl select-none"
+<nav
+  class="flex items-center justify-between gap-4 rounded-3xl border border-white/20 bg-[#0e1011]/78 px-6 py-5 backdrop-blur-lg max-[400px]:p-4"
+  aria-label="Main navigation"
 >
-  japicraft.com
-</div>
-<div
-  class="mx-auto my-10 max-w-1/2 min-w-1/2 rounded-full border bg-gray-500/25 p-8 text-center text-lg font-bold text-white shadow-lg backdrop-blur-xl select-none"
->
-  This site is under construction. Please check back later!
-</div>
+  <a
+    class="font-[750] tracking-[-0.04em] focus-visible:rounded focus-visible:outline-2 focus-visible:outline-offset-[5px] focus-visible:outline-[#b7efba]"
+    href="/"
+  >
+    japicraft<span class="text-[#a4afa8]">.com</span>
+  </a>
+  <div class="flex gap-5 text-[#c3cbc6] max-[400px]:gap-3">
+    <a
+      class="hover:text-[#b7efba] focus-visible:rounded focus-visible:outline-2 focus-visible:outline-offset-[5px] focus-visible:outline-[#b7efba]"
+      href="/#projects"
+    >
+      Projects
+    </a>
+    <a
+      class="hover:text-[#b7efba] focus-visible:rounded focus-visible:outline-2 focus-visible:outline-offset-[5px] focus-visible:outline-[#b7efba]"
+      href="/#about"
+    >
+      About
+    </a>
+  </div>
+</nav>

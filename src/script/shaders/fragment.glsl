@@ -2,13 +2,18 @@
 #define Bayer8(a) (Bayer4(0.5 * a) * 0.25 + Bayer2(a))
 #define FBM_OCTAVES 5
 #define FBM_LACUNARITY 1.25
-#define FBM_GAIN 1.0
+#define FBM_GAIN 0.5
 #define FBM_SCALE 4.0
 #define MAX_CLICKS 10
-#define PIXEL_SIZE 4.0
 
 uniform vec2 uResolution;
+uniform vec2 uViewport;
 uniform float uTime;
+uniform float uCoverage;
+uniform float uContrast;
+uniform float uBrightness;
+uniform float uRippleStrength;
+uniform float uRippleLifetime;
 uniform vec2 uClickPosition[MAX_CLICKS];
 uniform float uClickTimes[MAX_CLICKS];
 
@@ -45,25 +50,27 @@ float fbm2(vec2 uv, float t) {
     vec3 p = vec3(uv * FBM_SCALE, t);
     float amp = 1.0;
     float freq = 1.0;
-    float sum = 1.0;
+    float sum = 0.0;
+    float weight = 0.0;
     for (int i = 0; i < FBM_OCTAVES; ++i) {
         sum += amp * vnoise(p * freq);
+        weight += amp;
         freq *= FBM_LACUNARITY;
         amp *= FBM_GAIN;
     }
-    return sum * 0.5 + 0.5;
+    return sum / weight * 0.5 + 0.5;
 }
 void main() {
     vec2 fragCoord = gl_FragCoord.xy - uResolution * 0.5;
-    float aspectRatio = uResolution.x / uResolution.y;
+    float aspectRatio = uViewport.x / uViewport.y;
 
-    float cellPixelSize = 4.0 * PIXEL_SIZE;
+    float cellPixelSize = 4.0;
     vec2 cellId = floor(fragCoord / cellPixelSize);
-    vec2 cellCoord = cellId * cellPixelSize;
+    vec2 cellCoord = (cellId + 0.5) * cellPixelSize;
 
     vec2 uv = cellCoord / uResolution * vec2(aspectRatio, 1.0);
     float feed = fbm2(uv, uTime * 0.05);
-    feed = feed * 0.5 - 0.65;
+    feed = (feed - 0.5) * uContrast + uCoverage;
 
     const float speed = 0.5;
     const float thickness = 0.05;
@@ -72,18 +79,19 @@ void main() {
 
     for (int i = 0; i < MAX_CLICKS; ++i) {
         vec2 position = uClickPosition[i];
-        if (position.x < 0.0) {
+        float time = uTime - uClickTimes[i];
+        if (time < 0.0 || time >= uRippleLifetime) {
             continue;
         }
-        float radius = distance(uv, (position - uResolution * 0.5 - cellPixelSize * 0.5) / uResolution * vec2(aspectRatio, 1.0));
+        float radius = distance(uv, (position - 0.5) * vec2(aspectRatio, 1.0));
 
-        float time = max(uTime - uClickTimes[i], 0.0);
         float waveRadius = speed * time;
 
-        float ring = exp(-pow((radius - waveRadius) / thickness, 2.0));
-        float attenuation = exp(-dampenTime * time) * exp(-dampenRadius * radius);
+        float ringDistance = (radius - waveRadius) / thickness;
+        float ring = exp(-ringDistance * ringDistance);
+        float attenuation = exp(-dampenTime * time - dampenRadius * radius);
 
-        feed = max(feed, ring * attenuation);
+        feed += uRippleStrength * ring * attenuation;
     }
-    fragColor = vec4(0.75, 0.75, 0.75, step(0.5, feed + Bayer8(fragCoord / PIXEL_SIZE) - 0.5));
+    fragColor = vec4(vec3(uBrightness), step(1.0, clamp(feed, 0.0, 1.0) + Bayer8(fragCoord)));
 }
