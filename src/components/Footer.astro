@@ -1,28 +1,18 @@
 ---
 const year = new Date().getFullYear();
 const repositoryUrl = "https://github.com/jirisitera/website";
-const links = [
-  { label: "Source code", href: repositoryUrl },
-  { label: "MIT License", href: `${repositoryUrl}/blob/HEAD/LICENSE.txt` },
-];
 ---
 
-<footer class="relative mt-auto flex shrink-0 flex-wrap justify-between gap-4 px-6 py-10 text-sm text-[#a4afa8] md:py-14">
-  <div
-    class="pointer-events-none absolute inset-y-0 left-1/2 w-screen -translate-x-1/2 bg-[#101b18]/70 backdrop-blur-xl"
-    aria-hidden="true"
-  ></div>
-  <span class="relative">© 2025-{year} japicraft. Some rights reserved.</span>
-  <nav class="relative flex gap-5" aria-label="Source and license">
-    {links.map(({ label, href }) => (
-      <a
-        class="hover:text-[#b7efba] focus-visible:rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b7efba]"
-        href={href}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        {label}
-      </a>
-    ))}
+<footer class="mt-auto mb-8 flex shrink-0 flex-wrap items-center justify-between gap-4 rounded-3xl border border-white/20 bg-[#0e1011]/78 px-6 py-5 text-sm text-foreground-muted backdrop-blur-lg">
+  <span>© 2025-{year} japicraft. Licensed under MIT.</span>
+  <nav class="flex gap-5">
+    <a
+      class="hover:text-accent focus-visible:rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+      href={repositoryUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Source code
+    </a>
   </nav>
 </footer>

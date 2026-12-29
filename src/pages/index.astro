@@ -1,5 +1,22 @@
 ---
-import Portfolio from "../layouts/Portfolio.astro";
+import Base from "../layouts/Base.astro";
+import Navbar from "../components/Navbar.astro";
+import Hero from "../components/Hero.astro";
+import About from "../components/About.astro";
+import Projects from "../components/Projects.astro";
+import Contact from "../components/Contact.astro";
+import Footer from "../components/Footer.astro";
 ---
 
-<Portfolio />
+<Base>
+  <div class="relative mx-auto flex min-h-svh w-[calc(100%-2rem)] max-w-280 flex-col pt-8 leading-[1.6] text-foreground">
+    <Navbar />
+    <Hero />
+    <div class="flex flex-col gap-24 pb-24 max-[760px]:gap-16 max-[760px]:pb-16">
+      <About />
+      <Projects />
+      <Contact />
+    </div>
+    <Footer />
+  </div>
+</Base>

@@ -1,25 +1,26 @@
-<nav
-  class="flex items-center justify-between gap-4 rounded-3xl border border-white/20 bg-[#0e1011]/78 px-6 py-5 backdrop-blur-lg max-[400px]:p-4"
-  aria-label="Main navigation"
->
-  <a
-    class="font-[750] tracking-[-0.04em] focus-visible:rounded focus-visible:outline-2 focus-visible:outline-offset-[5px] focus-visible:outline-[#b7efba]"
-    href="/"
-  >
-    japicraft<span class="text-[#a4afa8]">.com</span>
+---
+import splashFile from "../assets/splash.txt?raw";
+const splashes = splashFile
+  .split("\n")
+  .map((line) => line.trim())
+  .filter(Boolean);
+
+const variables: Record<string, string | number> = {
+  count: splashes.length,
+  year: new Date().getFullYear(),
+};
+const splashList = splashes.map((line) => line.replace(/\{(\w+)\}/g, (match, name) => String(variables[name] ?? match)));
+---
+
+<nav class="flex items-center justify-between gap-4 rounded-3xl border border-white/20 bg-[#0e1011]/78 px-6 py-5 backdrop-blur-lg">
+  <a class="font-[750] tracking-[-0.04em]">
+    japicraft<span class="text-foreground-muted">.com</span>
   </a>
-  <div class="flex gap-5 text-[#c3cbc6] max-[400px]:gap-3">
-    <a
-      class="hover:text-[#b7efba] focus-visible:rounded focus-visible:outline-2 focus-visible:outline-offset-[5px] focus-visible:outline-[#b7efba]"
-      href="/#projects"
-    >
-      Projects
-    </a>
-    <a
-      class="hover:text-[#b7efba] focus-visible:rounded focus-visible:outline-2 focus-visible:outline-offset-[5px] focus-visible:outline-[#b7efba]"
-      href="/#about"
-    >
-      About
-    </a>
-  </div>
+  <span
+    id="splash"
+    class="text-right text-sm text-foreground-muted italic transition-colors before:content-['“'] after:content-['”'] hover:text-accent"
+  ></span>
 </nav>
+<script define:vars={{ splashList }}>
+  document.getElementById("splash").textContent = splashList[Math.floor(Math.random() * splashList.length)];
+</script>

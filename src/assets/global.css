@@ -1,4 +1,15 @@
 @import "tailwindcss";
+@theme static {
+  --color-accent: #cfbcc8;
+  --color-accent-hover: #e3d5dd;
+  --color-foreground: #f1eef0;
+  --color-foreground-soft: #dbd3d8;
+  --color-foreground-dim: #c5bdc2;
+  --color-foreground-muted: #aba3a8;
+}
 :root {
   font-family: "Space Grotesk", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+}
+html {
+  scrollbar-width: none;
 }

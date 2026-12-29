@@ -4,14 +4,19 @@ import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
 ---
 
-<Base title="Page not found | japicraft.com" description="This page could not be found. Head back to japicraft.com to explore my projects." noindex>
-  <div class="relative mx-auto flex min-h-svh w-[calc(100%-2rem)] max-w-280 flex-col pt-8 leading-[1.6] text-[#edf2ee] max-[760px]:pt-4">
+<Base title="404 | japicraft.com">
+  <div class="relative mx-auto flex min-h-svh w-[calc(100%-2rem)] max-w-280 flex-col pt-8 leading-[1.6] text-foreground max-[760px]:pt-4">
     <Navbar />
-    <section class="my-6 flex flex-1 flex-col items-center justify-center rounded-3xl border border-white/20 bg-[#0e1011]/78 px-6 py-16 text-center backdrop-blur-lg sm:my-8 sm:py-24" aria-labelledby="not-found-title">
-      <p class="text-[clamp(6rem,22vw,12rem)] leading-none font-bold tracking-[-0.08em] text-[#b7efba]" aria-hidden="true">404</p>
-      <h1 id="not-found-title" class="mt-6 text-3xl font-semibold tracking-[-0.04em] sm:text-5xl">Page not found</h1>
-      <p class="mt-4 max-w-md text-base text-[#c3cbc6] sm:text-lg">This page may have moved, or the link might be incorrect. Let’s get you back to something that exists.</p>
-      <a class="mt-8 inline-flex min-h-12 items-center justify-center rounded-xl bg-[#b7efba] px-6 py-3 font-semibold text-[#0e1011] transition-colors hover:bg-[#d1f7d3] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b7efba]" href="/">Back to home</a>
+    <section class="my-6 flex flex-1 flex-col items-center justify-center rounded-3xl border border-white/20 bg-[#0e1011]/78 px-6 py-16 text-center backdrop-blur-lg sm:my-8 sm:py-24">
+      <p class="text-[clamp(6rem,22vw,12rem)] leading-none font-bold tracking-[-0.08em] text-accent">404</p>
+      <h1 class="mt-6 text-3xl font-semibold tracking-[-0.04em] sm:text-5xl">Page not found</h1>
+      <p class="mt-4 max-w-md text-base text-foreground-dim sm:text-lg">You shouldn't be here... and yet you are. Strange.</p>
+      <a
+        class="mt-8 inline-flex min-h-12 items-center justify-center rounded-xl bg-accent px-6 py-3 font-semibold text-[#0e1011] transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+        href="/"
+      >
+        Back to home
+      </a>
     </section>
     <Footer />
   </div>

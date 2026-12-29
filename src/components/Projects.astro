@@ -1,19 +1,63 @@
 ---
-import ProjectCard from "./ProjectCard.astro";
+const projects = [
+  {
+    name: "Game of Life in Minecraft",
+    description: "Management of the project, in collaboration with the largest Czech bank.",
+    link: "https://golmc.cz",
+  },
+  {
+    name: "MCRybář",
+    description: "Research and development for the largest Czech and Slovak Minecraft server.",
+    link: "https://mcrybar.cz",
+    featured: true,
+  },
+  {
+    name: "Nvias.org",
+    description: "Development on ESPcraft, Future Factory and using Minecraft to teach basic coding concepts.",
+    link: "https://nvias.org",
+  },
+  {
+    name: "Belladonna",
+    description: "A self-hosted SSH honeypot. Catch bots and port scanners with a containerized fake shell.",
+    link: "https://github.com/jirisitera/belladonna",
+  },
+  {
+    name: "Visionary",
+    description: "A unique way of interacting with computers. Use physical gestures to send data over MQTT.",
+    link: "https://jirisitera.github.io/vision/",
+  },
+  {
+    name: "Devcraft",
+    description: "Spin up lots of Minecraft sessions easily with any loaders and mods. Supports offline use.",
+    link: "https://jirisitera.github.io/vision/",
+  },
+];
 ---
 
-<section class="scroll-mt-8" id="projects" aria-labelledby="projects-title">
-  <div class="mt-12 mb-4 grid grid-cols-3 gap-4 max-[760px]:grid-cols-1">
-    {[
-      { label: "Creations", title: "Made for Minecraft", copy: "A home for the things I create in and around the game." },
-      {
-        label: "Experiments",
-        title: "Just trying things",
-        copy: "Small ideas, side projects, and things that might become something bigger.",
-      },
-      { label: "Workbench", title: "Still placing blocks", copy: "A space for work in progress and a peek at what comes next." },
-    ].map((project) => (
-      <ProjectCard {...project} />
+<section>
+  <h2 class="mb-10 w-fit mx-auto rounded-3xl border border-white/20 bg-[#0e1011]/78 px-28 py-5 text-3xl backdrop-blur-lg font-semibold tracking-[-0.04em] sm:text-4xl">
+    Projects
+  </h2>
+  <div class="grid grid-cols-6 gap-4 max-[760px]:grid-cols-1">
+    {projects.map(({ name, description, link, featured }) => (
+      <a
+        class:list={[
+          "group flex flex-col rounded-3xl bg-[#0e1011]/78 p-7 backdrop-blur-lg transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent col-span-2 min-h-44 max-[760px]:col-span-1",
+          featured ? "border-2 border-[#86bdf0]/70 hover:border-[#e8b98f]" : "border border-white/20 hover:border-accent/60",
+        ]}
+        href={`${link}`}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <div class="flex items-center">
+          {featured && (
+            <span class="rounded-full bg-[#86bdf0]/15 px-3 py-1 mb-2 -ml-1 -mt-2 text-sm font-medium text-[#86bdf0]">Newest</span>
+          )}
+          <span class="ml-auto text-xl text-foreground-muted transition-colors group-hover:text-accent">↗</span>
+        </div>
+        <h3 class="mt-auto font-semibold tracking-tight text-xl">{name}</h3>
+        <p class="mt-2 text-foreground-dim">{description}</p>
+      </a>
     ))}
   </div>
 </section>

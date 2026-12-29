@@ -1,5 +1,8 @@
 {
   "editor.formatOnSave": true,
   "editor.defaultFormatter": "esbenp.prettier-vscode",
-  "prettier.useEditorConfig": true
+  "prettier.useEditorConfig": true,
+  "files.associations": {
+    "*.css": "tailwindcss"
+  }
 }

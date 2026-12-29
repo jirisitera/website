@@ -1,4 +1,4 @@
-# My Personal Website (JapiWeb)
+# My Personal Website
 
 [![.github/workflows/deploy.yml](https://img.shields.io/github/actions/workflow/status/jirisitera/website/deploy.yml?style=for-the-badge&logo=github)](https://github.com/jirisitera/website/actions/workflows/deploy.yml)
 

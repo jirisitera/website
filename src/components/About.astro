@@ -1,16 +1,42 @@
-<section
-  id="about"
-  class="rounded-3xl border border-white/20 bg-[#0e1011]/78 backdrop-blur-lg mt-4 grid scroll-mt-8 grid-cols-[1fr_1.5fr] gap-8 p-8 max-[760px]:grid-cols-1 max-[760px]:gap-4"
-  aria-labelledby="about-title"
->
+---
+const skills = [
+  {
+    name: "Java",
+    details: "Spring Boot, Gradle, Maven, Android development, Kotlin, Minecraft mods, plugins and server software.",
+  },
+  { name: "Git and DevOps", details: "Complete Git usage for large projects, complex GitHub and GitLab workflows, ." },
+  { name: "Web Development", details: "HTML, CSS/Tailwind, JavaScript/TypeScript, and frameworks like Astro." },
+  { name: "C and C++", details: "Arduino and ESP projects, standalone applications, GLSL shaders, Windows applications." },
+  { name: "Python", details: "Utility scripts and standalone applications." },
+];
+---
+
+<section class="grid grid-cols-[1fr_1.6fr] gap-x-16 gap-y-8 rounded-3xl border border-white/20 bg-[#0e1011]/78 p-[clamp(1.5rem,5vw,4rem)] backdrop-blur-lg max-[760px]:grid-cols-1">
   <div>
-    <p class="mb-2 text-sm font-semibold text-[#b7efba]">Behind the blocks</p>
-    <h2 class="text-2xl font-[650] tracking-[-0.035em]" id="about-title">
-      A bit about me
-    </h2>
+    <h2 class="text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">About me</h2>
+    <p class="mt-4 text-lg text-foreground-dim">
+      I build cool projects, then try to learn as much as possible as I go.
+      <br />
+      <br />
+      Here are some of the things I've learned so far.
+      <br />
+      <br />
+      Of course, theory is useful too, so I'm learning calculus, analysis, complex algebra and graph theory.
+      <br />
+      <br />
+      At any rate, this list is not all I know, and it is ever-expanding.
+      <br />
+      <br />
+    </p>
   </div>
-  <p class="text-[#bdc7c0]">
-    I enjoy making Minecraft stuff and bringing new ideas to life. This portfolio is a work in progress, just like the projects that will
-    fill it.
-  </p>
+  <ul class="divide-y divide-white/10">
+    {skills.map(({ name, details }) => (
+      <li class="py-5 first:pt-0 last:pb-0">
+        <div class="flex items-baseline justify-between gap-4">
+          <h3 class="text-xl font-semibold tracking-tight">{name}</h3>
+        </div>
+        <p class="mt-1 text-foreground-dim">{details}</p>
+      </li>
+    ))}
+  </ul>
 </section>
