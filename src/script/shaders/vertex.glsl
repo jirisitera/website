@@ -1,3 +1,6 @@
+#version 300 es
+
 void main() {
-  gl_Position = vec4(position, 1.0);
+  vec2 position = vec2(gl_VertexID == 1 ? 3.0 : -1.0, gl_VertexID == 2 ? 3.0 : -1.0);
+  gl_Position = vec4(position, 0.0, 1.0);
 }

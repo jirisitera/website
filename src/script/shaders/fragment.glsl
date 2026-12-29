@@ -1,11 +1,13 @@
+#version 300 es
+precision highp float;
+
 #define Bayer4(a) (Bayer2(0.5 * a) * 0.25 + Bayer2(a))
 #define Bayer8(a) (Bayer4(0.5 * a) * 0.25 + Bayer2(a))
-#define FBM_OCTAVES 5
-#define FBM_LACUNARITY 1.25
+#define FBM_OCTAVES 3
+#define FBM_LACUNARITY 2.0
 #define FBM_GAIN 0.5
 #define FBM_SCALE 4.0
 #define MAX_CLICKS 10
-#define MAX_TEXT_RECTS 8
 
 uniform vec2 uResolution;
 uniform vec2 uViewport;
@@ -14,17 +16,24 @@ uniform float uCoverage;
 uniform float uContrast;
 uniform vec3 uTint;
 uniform float uBrightness;
-uniform float uTextBrightness;
 uniform float uRippleBrightness;
-uniform float uTextPadding;
-uniform float uTextRadius;
-uniform float uTextFalloff;
-uniform vec4 uTextRects[MAX_TEXT_RECTS];
-uniform int uTextRectCount;
 uniform float uRippleStrength;
 uniform float uRippleLifetime;
 uniform vec2 uClickPosition[MAX_CLICKS];
 uniform float uClickTimes[MAX_CLICKS];
+uniform vec2 uPointer;
+uniform float uPointerStrength;
+uniform float uPointerRadius;
+uniform float uPointerWarp;
+uniform float uPointerCoverage;
+uniform float uPointerBrightness;
+uniform float uFlow;
+uniform float uColorShift;
+uniform vec3 uColorFrom;
+uniform vec3 uColorTo;
+uniform float uWake;
+uniform float uWakeRadius;
+uniform vec2 uPointerVelocity;
 
 out vec4 fragColor;
 
@@ -69,18 +78,6 @@ float fbm2(vec2 uv, float t) {
   }
   return sum / weight * 0.5 + 0.5;
 }
-float textProximity() {
-  vec2 position = gl_FragCoord.xy / uResolution * uViewport;
-  position.y = uViewport.y - position.y;
-  float nearest = uTextFalloff;
-  for (int i = 0; i < uTextRectCount; ++i) {
-    vec4 rect = uTextRects[i];
-    vec2 halfSize = (rect.zw - rect.xy) * 0.5 + uTextPadding;
-    vec2 corner = abs(position - (rect.xy + rect.zw) * 0.5) - halfSize + uTextRadius;
-    nearest = min(nearest, length(max(corner, 0.0)) + min(max(corner.x, corner.y), 0.0) - uTextRadius);
-  }
-  return 1.0 - smoothstep(0.0, uTextFalloff, nearest);
-}
 void main() {
   vec2 fragCoord = gl_FragCoord.xy - uResolution * 0.5;
   float aspectRatio = uViewport.x / uViewport.y;
@@ -90,34 +87,54 @@ void main() {
   vec2 cellCoord = (cellId + 0.5) * cellPixelSize;
 
   vec2 uv = cellCoord / uResolution * vec2(aspectRatio, 1.0);
-  float feed = fbm2(uv, uTime * 0.05);
-  feed = (feed - 0.5) * uContrast + uCoverage;
 
-  const float speed = 0.5;
-  const float thickness = 0.05;
-  const float dampenTime = 2.0;
-  const float dampenRadius = 12.0;
+  // glow around the cursor
+  vec2 pointerOffset = uv - (uPointer - 0.5) * vec2(aspectRatio, 1.0);
+  float glow = uPointerStrength * exp(-dot(pointerOffset, pointerOffset) / (uPointerRadius * uPointerRadius));
+
+  vec2 patternUv = uv - pointerOffset * uPointerWarp * glow;
+
+  // hover effect
+  float wakeFalloff = 1.0 / (uWakeRadius * uWakeRadius);
+  float side = uPointerVelocity.x * pointerOffset.y - uPointerVelocity.y * pointerOffset.x;
+  vec2 swirl = uPointerVelocity + 2.0 * wakeFalloff * side * vec2(-pointerOffset.y, pointerOffset.x);
+  patternUv -= uWake * uPointerStrength * exp(-dot(pointerOffset, pointerOffset) * wakeFalloff) * swirl;
+
+  // time-based flow
+  float time = uTime * 0.05;
+  vec2 bend = vec2(fbm2(patternUv, time), fbm2(patternUv + vec2(5.2, 1.3), time)) - 0.5;
+  float noise = fbm2(patternUv + bend * uFlow, time);
+  float feed = (noise - 0.5) * uContrast + uCoverage + uPointerCoverage * glow;
+
+  const float speed = 0.25;
+  const float thickness = 0.025;
+  const float dampenTime = 1.0;
+  const float dampenRadius = 15.0;
 
   float ripple = 0.0;
   for (int i = 0; i < MAX_CLICKS; ++i) {
     vec2 position = uClickPosition[i];
-    float time = uTime - uClickTimes[i];
-    if (time < 0.0 || time >= uRippleLifetime) {
+    float age = uTime - uClickTimes[i];
+    if (age < 0.0 || age >= uRippleLifetime) {
       continue;
     }
     float radius = distance(uv, (position - 0.5) * vec2(aspectRatio, 1.0));
 
-    float waveRadius = speed * time;
+    float waveRadius = speed * age;
 
     float ringDistance = (radius - waveRadius) / thickness;
     float ring = exp(-ringDistance * ringDistance);
-    float attenuation = exp(-dampenTime * time - dampenRadius * radius);
+    float attenuation = exp(-dampenTime * age - dampenRadius * radius);
 
     ripple += uRippleStrength * ring * attenuation;
   }
   feed += ripple;
 
-  float brightness = mix(uBrightness, uTextBrightness, textProximity());
+  float brightness = uBrightness * (1.0 + uPointerBrightness * glow);
   brightness = mix(brightness, uRippleBrightness, clamp(ripple * 4.0, 0.0, 1.0));
-  fragColor = vec4(uTint * brightness, step(1.0, clamp(feed, 0.0, 1.0) + Bayer8(fragCoord)));
+
+  vec3 shifted = mix(uColorFrom, uColorTo, smoothstep(-0.2, 0.2, bend.x));
+  vec3 color = mix(uTint, shifted, uColorShift);
+
+  fragColor = vec4(color * brightness, 1.0) * step(1.0, clamp(feed, 0.0, 1.0) + Bayer8(fragCoord));
 }

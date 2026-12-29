@@ -4,3 +4,4 @@ Try clicking the background.
 One in {count} chance you see this!
 Wow, can't believe it's {year} already!
 Smooooooth scrolling.
+Also try Terraria!

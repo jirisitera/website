@@ -11,7 +11,7 @@ const skills = [
 ];
 ---
 
-<section class="grid grid-cols-[1fr_1.6fr] gap-x-16 gap-y-8 rounded-3xl border border-white/20 bg-[#0e1011]/78 p-[clamp(1.5rem,5vw,4rem)] backdrop-blur-lg max-[760px]:grid-cols-1">
+<section class="soft-shade-50 grid grid-cols-[1fr_1.6fr] gap-x-16 gap-y-8 px-10 py-20 max-[760px]:grid-cols-1 max-[760px]:px-4">
   <div>
     <h2 class="text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">About me</h2>
     <div class="mt-4 space-y-7 pb-7 text-lg max-[760px]:pb-0 text-foreground-dim max-[760px]:space-y-4 max-[760px]:text-base">
@@ -24,9 +24,7 @@ const skills = [
   <ul class="divide-y divide-white/10">
     {skills.map(({ name, details }) => (
       <li class="py-5 first:pt-0 last:pb-0">
-        <div class="flex items-baseline justify-between gap-4">
-          <h3 class="text-xl font-semibold tracking-tight">{name}</h3>
-        </div>
+        <h3 class="text-xl font-semibold tracking-tight">{name}</h3>
         <p class="mt-1 text-foreground-dim">{details}</p>
       </li>
     ))}
