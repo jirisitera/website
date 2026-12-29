@@ -4,7 +4,7 @@ const skills = [
     name: "Java",
     details: "Spring Boot, Gradle, Maven, Android development, Kotlin, Minecraft mods, plugins and server software.",
   },
-  { name: "Git and DevOps", details: "Complete Git usage for large projects, complex GitHub and GitLab workflows, ." },
+  { name: "Git and DevOps", details: "Complete Git usage for large projects, complex GitHub and GitLab workflows." },
   { name: "Web Development", details: "HTML, CSS/Tailwind, JavaScript/TypeScript, and frameworks like Astro." },
   { name: "C and C++", details: "Arduino and ESP projects, standalone applications, GLSL shaders, Windows applications." },
   { name: "Python", details: "Utility scripts and standalone applications." },
@@ -14,20 +14,12 @@ const skills = [
 <section class="grid grid-cols-[1fr_1.6fr] gap-x-16 gap-y-8 rounded-3xl border border-white/20 bg-[#0e1011]/78 p-[clamp(1.5rem,5vw,4rem)] backdrop-blur-lg max-[760px]:grid-cols-1">
   <div>
     <h2 class="text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">About me</h2>
-    <p class="mt-4 text-lg text-foreground-dim">
-      I build cool projects, then try to learn as much as possible as I go.
-      <br />
-      <br />
-      Here are some of the things I've learned so far.
-      <br />
-      <br />
-      Of course, theory is useful too, so I'm learning calculus, analysis, complex algebra and graph theory.
-      <br />
-      <br />
-      At any rate, this list is not all I know, and it is ever-expanding.
-      <br />
-      <br />
-    </p>
+    <div class="mt-4 space-y-7 pb-7 text-lg max-[760px]:pb-0 text-foreground-dim max-[760px]:space-y-4 max-[760px]:text-base">
+      <p>I build cool projects, then try to learn as much as possible as I go.</p>
+      <p>Here are some of the things I've learned so far.</p>
+      <p>Of course, theory is useful too, so I'm learning calculus, analysis, complex algebra and graph theory.</p>
+      <p>At any rate, this list is not all I know, and it is ever-expanding.</p>
+    </div>
   </div>
   <ul class="divide-y divide-white/10">
     {skills.map(({ name, details }) => (

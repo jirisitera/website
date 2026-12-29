@@ -12,13 +12,13 @@ const variables: Record<string, string | number> = {
 const splashList = splashes.map((line) => line.replace(/\{(\w+)\}/g, (match, name) => String(variables[name] ?? match)));
 ---
 
-<nav class="flex items-center justify-between gap-4 rounded-3xl border border-white/20 bg-[#0e1011]/78 px-6 py-5 backdrop-blur-lg">
+<nav class="flex items-center justify-between gap-4 rounded-3xl border border-white/20 bg-[#0e1011]/78 px-6 py-5 backdrop-blur-lg max-[760px]:px-5 max-[760px]:py-4">
   <a class="font-[750] tracking-[-0.04em]">
     japicraft<span class="text-foreground-muted">.com</span>
   </a>
   <span
     id="splash"
-    class="text-right text-sm text-foreground-muted italic transition-colors before:content-['“'] after:content-['”'] hover:text-accent"
+    class="text-right text-sm text-foreground-muted max-[760px]:text-balance italic max-[760px]:text-xs transition-colors before:content-['“'] after:content-['”'] hover:text-accent"
   ></span>
 </nav>
 <script define:vars={{ splashList }}>

@@ -29,20 +29,20 @@ const projects = [
   {
     name: "Devcraft",
     description: "Spin up lots of Minecraft sessions easily with any loaders and mods. Supports offline use.",
-    link: "https://jirisitera.github.io/vision/",
+    link: "https://github.com/jirisitera/devcraft",
   },
 ];
 ---
 
 <section>
-  <h2 class="mb-10 w-fit mx-auto rounded-3xl border border-white/20 bg-[#0e1011]/78 px-28 py-5 text-3xl backdrop-blur-lg font-semibold tracking-[-0.04em] sm:text-4xl">
+  <h2 class="mb-10 w-fit mx-auto rounded-3xl border border-white/20 bg-[#0e1011]/78 px-28 py-5 max-[760px]:mb-6 max-[760px]:px-10 max-[760px]:py-3 text-3xl backdrop-blur-lg font-semibold tracking-[-0.04em] sm:text-4xl">
     Projects
   </h2>
-  <div class="grid grid-cols-6 gap-4 max-[760px]:grid-cols-1">
+  <div class="grid grid-cols-6 gap-4 max-[760px]:grid-cols-1 max-[760px]:gap-3">
     {projects.map(({ name, description, link, featured }) => (
       <a
         class:list={[
-          "group flex flex-col rounded-3xl bg-[#0e1011]/78 p-7 backdrop-blur-lg transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent col-span-2 min-h-44 max-[760px]:col-span-1",
+          "group relative flex flex-col rounded-3xl bg-[#0e1011]/78 p-7 backdrop-blur-lg transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent col-span-2 min-h-44 max-[760px]:col-span-1 max-[760px]:min-h-0 max-[760px]:p-6",
           featured ? "border-2 border-[#86bdf0]/70 hover:border-[#e8b98f]" : "border border-white/20 hover:border-accent/60",
         ]}
         href={`${link}`}
@@ -53,9 +53,11 @@ const projects = [
           {featured && (
             <span class="rounded-full bg-[#86bdf0]/15 px-3 py-1 mb-2 -ml-1 -mt-2 text-sm font-medium text-[#86bdf0]">Newest</span>
           )}
-          <span class="ml-auto text-xl text-foreground-muted transition-colors group-hover:text-accent">↗</span>
+          <span class="ml-auto text-xl text-foreground-muted max-[760px]:absolute max-[760px]:top-5 max-[760px]:right-6 transition-colors group-hover:text-accent">
+            ↗
+          </span>
         </div>
-        <h3 class="mt-auto font-semibold tracking-tight text-xl">{name}</h3>
+        <h3 class="mt-auto font-semibold tracking-tight text-xl max-[760px]:pr-8">{name}</h3>
         <p class="mt-2 text-foreground-dim">{description}</p>
       </a>
     ))}

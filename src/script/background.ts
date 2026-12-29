@@ -7,6 +7,7 @@ const MAX_CLICKS = 10;
 const RIPPLE_LIFETIME = 3;
 const MAX_TEXT_RECTS = 8;
 const FRAME_INTERVAL = 1000 / 30;
+const TEXT_FALLOFF = 256;
 
 function initBackground(canvas: HTMLCanvasElement) {
   let renderer: THREE.WebGLRenderer;
@@ -47,7 +48,7 @@ function initBackground(canvas: HTMLCanvasElement) {
     uRippleBrightness: { value: 1.0 },
     uTextPadding: { value: 32 },
     uTextRadius: { value: 64 },
-    uTextFalloff: { value: 256 },
+    uTextFalloff: { value: TEXT_FALLOFF },
     uTextRects: { value: Array.from({ length: MAX_TEXT_RECTS }, () => new THREE.Vector4()) },
     uTextRectCount: { value: 0 },
     uRippleStrength: { value: 0.8 },
@@ -146,6 +147,8 @@ function initBackground(canvas: HTMLCanvasElement) {
     renderer.setSize(w, h, false);
     uniforms.uResolution.value.set(w, h);
     uniforms.uViewport.value.set(width, height);
+    // a full size fade would dim the entire screen on phones
+    uniforms.uTextFalloff.value = width <= 760 ? width * 0.2 : TEXT_FALLOFF;
     if (!document.hidden) {
       render();
     }
