@@ -4,14 +4,12 @@ import { Image } from "astro:assets";
 import ProjectDialog from "./ProjectDialog.astro";
 
 interface Project {
-  // opens the matching dialog
   id: string;
   name: string;
   description: string;
   details?: string;
   link: string;
   image?: string;
-  // describes the image in the dialog, on the card it is decorative
   imageAlt?: string;
   tags?: string[];
   featured?: boolean;
@@ -105,6 +103,7 @@ const images = new Map(Object.entries(files).map(([path, file]) => [path.replace
                 src={screenshot}
                 alt=""
                 width={1100}
+                priority={featured}
                 class:list={[
                   "aspect-video object-cover transition-[filter] duration-500 pointer-fine:not-group-hover:not-group-focus-visible:grayscale",
                   featured ? "w-full md:w-3/5" : "w-full",

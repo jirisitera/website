@@ -19,5 +19,10 @@ import Footer from "../components/Footer.astro";
         <Footer />
       </div>
     </div>
+    <script>
+      if (import.meta.env.PROD) {
+        navigator.sendBeacon("https://stats.japicraft.com/hit");
+      }
+    </script>
   </body>
 </html>
