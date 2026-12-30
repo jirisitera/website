@@ -1,39 +1,30 @@
 ---
+import Button from "../components/Button.astro";
 import Base from "../layouts/Base.astro";
-import Navbar from "../components/Navbar.astro";
-import Footer from "../components/Footer.astro";
 ---
 
 <Base title="404 | japicraft.com">
-  <div class="relative mx-auto flex min-h-svh w-[calc(100%-2rem)] max-w-280 flex-col pt-8 leading-[1.6] text-foreground max-[760px]:pt-4">
-    <Navbar />
-    <section class="soft-shade-33 before:rounded-[50%] my-6 flex flex-1 flex-col items-center justify-center py-8 text-center">
-      <button
-        id="life"
-        type="button"
-        class="w-full max-w-2xl cursor-pointer focus-visible:rounded-3xl focus-visible:outline-2 focus-visible:outline-accent"
-      >
-        <canvas class="block aspect-56/24 w-full"></canvas>
-      </button>
-      <h1 class="text-3xl font-semibold tracking-[-0.04em] sm:text-5xl">This page doesn't exist</h1>
-      <p class="mt-4 max-w-md text-balance text-base text-foreground-dim sm:text-lg">
-        Can't find what you're looking for?
-        <br />
-        Try searching from home, or contact me about it.
-        <br />
-        Alternatively, click on the 404 for a surprise!
-      </p>
-      <div class="mt-8 flex flex-wrap justify-center gap-4 max-sm:w-full max-sm:flex-col max-sm:gap-3">
-        <a
-          class="rounded-xl bg-accent px-6 py-3 font-semibold text-[#0e1011] transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
-          href="/"
-        >
-          Back to home
-        </a>
-      </div>
-    </section>
-    <Footer />
-  </div>
+  <section class="soft-shade-33 before:rounded-[50%] my-6 flex flex-1 flex-col items-center justify-center py-8 text-center">
+    <button
+      id="life"
+      type="button"
+      aria-label="404, start or reset the Game of Life"
+      class="w-full max-w-2xl cursor-pointer focus-visible:rounded-3xl focus-ring focus-visible:outline-offset-0"
+    >
+      <canvas class="block aspect-56/24 w-full"></canvas>
+    </button>
+    <h1 class="text-3xl font-semibold tracking-[-0.04em] sm:text-5xl">This page doesn't exist</h1>
+    <p class="mt-4 max-w-md text-balance text-base text-foreground-dim sm:text-lg">
+      Can't find what you're looking for?
+      <br />
+      Try searching from home, or contact me about it.
+      <br />
+      Alternatively, click on the 404 for a surprise!
+    </p>
+    <div class="mt-8 flex flex-wrap justify-center gap-4 max-sm:w-full max-sm:flex-col max-sm:gap-3">
+      <Button href="/">Back to home</Button>
+    </div>
+  </section>
 </Base>
 <script>
   // this exact size keeps the pattern going for about 1000 generations before it settles

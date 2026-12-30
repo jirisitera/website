@@ -1,8 +1,8 @@
 ---
 interface Props {
   label: string;
-  // elements with a matching data-opens attribute open the dialog, without an id the element right before it does
-  id?: string;
+  // elements with a matching data-opens attribute open the dialog
+  id: string;
   // stretch: grows out of the opener's exact shape, opener: grows from where the opener is, center: grows from the middle of the screen
   zoom: "stretch" | "opener" | "center";
   class?: string;
@@ -12,10 +12,11 @@ const { label, id, zoom, class: className } = Astro.props;
 
 <dialog
   id={id}
+  aria-label={label}
   data-zoom={zoom}
   data-lenis-prevent
   class:list={[
-    "m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] overflow-y-auto overscroll-contain rounded-3xl border border-white/20 bg-[#0e1011] text-left text-foreground backdrop:bg-[#080808]/80",
+    "m-auto scrollbar-thin max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] overflow-y-auto overscroll-contain rounded-3xl border border-white/20 bg-surface text-left text-foreground backdrop:bg-background/80",
     className,
   ]}
 >
@@ -23,6 +24,7 @@ const { label, id, zoom, class: className } = Astro.props;
 </dialog>
 <script>
   const DURATION = 350;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   function getStartTransform(dialog: HTMLDialogElement, opener: Element) {
     if (dialog.dataset.zoom === "center") {
       return "scale(0.6)";
@@ -34,9 +36,9 @@ const { label, id, zoom, class: className } = Astro.props;
     const scale = dialog.dataset.zoom === "stretch" ? `${from.width / to.width}, ${from.height / to.height}` : "0.3";
     return `translate(${x}px, ${y}px) scale(${scale})`;
   }
-  // zooms the dialog in, or back out in reverse
+  // zooms the dialog in, or back out in reverse, with reduced motion it only fades
   function zoom(dialog: HTMLDialogElement, opener: Element, direction: "normal" | "reverse") {
-    const start = { opacity: 0, transform: getStartTransform(dialog, opener) };
+    const start = { opacity: 0, transform: reducedMotion.matches ? "none" : getStartTransform(dialog, opener) };
     const end = { opacity: 1, transform: "none" };
     const options: KeyframeAnimationOptions = { duration: DURATION, easing: "cubic-bezier(0.2, 0, 0, 1)", direction, fill: "both" };
     return [
@@ -45,7 +47,7 @@ const { label, id, zoom, class: className } = Astro.props;
     ];
   }
   for (const dialog of document.querySelectorAll<HTMLDialogElement>("dialog[data-zoom]")) {
-    const openers = dialog.id ? document.querySelectorAll(`[data-opens="${dialog.id}"]`) : [dialog.previousElementSibling];
+    const openers = document.querySelectorAll(`[data-opens="${dialog.id}"]`);
     let opener: Element;
     let closing = false;
     let animations: Animation[] = [];
@@ -79,7 +81,7 @@ const { label, id, zoom, class: className } = Astro.props;
         closing = false;
       });
     }
-    openers.forEach((element) => element?.addEventListener("click", open));
+    openers.forEach((element) => element.addEventListener("click", open));
     dialog.querySelector("[data-close]")?.addEventListener("click", close);
     dialog.addEventListener("cancel", (event) => {
       event.preventDefault();

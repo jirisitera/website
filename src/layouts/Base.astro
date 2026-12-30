@@ -1,15 +1,23 @@
 ---
 import Background from "../components/Background.astro";
 import Head from "../components/Head.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" class="scrollbar-thin scrollbar-gutter-stable scrollbar-thumb-accent/50 bg-background has-[dialog[open]]:overflow-hidden">
   <Head {...Astro.props} />
   <body class="select-none">
     <Background />
-    <main class="overflow-x-clip">
-      <slot />
-    </main>
+    <div class="overflow-x-clip">
+      <div class="relative mx-auto flex min-h-svh w-[calc(100%-2rem)] max-w-280 flex-col pt-8 leading-[1.6] text-foreground max-md:pt-4">
+        <Header />
+        <main class="flex flex-1 flex-col">
+          <slot />
+        </main>
+        <Footer />
+      </div>
+    </div>
   </body>
 </html>

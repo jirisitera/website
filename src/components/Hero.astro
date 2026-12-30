@@ -1,26 +1,21 @@
-<section class="soft-shade-30 before:rounded-[50%] flex min-h-[60svh] flex-col items-center justify-center py-10 text-center max-[760px]:py-6">
-  <h1 class="text-[clamp(3rem,10vw,8rem)] max-[760px]:text-[clamp(2.25rem,12vw,4.275rem)] leading-[1.02] font-bold tracking-[-0.055em]">
+---
+import Button from "./Button.astro";
+---
+
+<section class="soft-shade-30 before:rounded-[50%] flex min-h-[60svh] flex-col items-center justify-center py-10 text-center max-md:py-6">
+  <h1 class="text-[clamp(3rem,10vw,8rem)] max-md:text-[clamp(2.25rem,12vw,4.275rem)] leading-[1.02] font-bold tracking-[-0.055em]">
     Always building
     <br />
     something new.
   </h1>
-  <p class="mt-6 text-balance text-xl max-[760px]:mt-4 max-[760px]:text-base text-foreground-soft">
+  <p class="mt-6 text-balance text-xl max-md:mt-4 max-md:text-base text-foreground-soft">
     Hey, I'm <span class="bg-linear-to-r from-warm via-white to-accent bg-clip-text font-semibold text-transparent">japicraft</span>
     {". A software developer and student at FIT CTU in Prague."}
   </p>
-  <div class="mt-8 flex flex-wrap justify-center gap-4 max-[760px]:mt-6 max-sm:w-full max-sm:flex-col max-sm:gap-3">
-    <a
-      class="rounded-xl bg-accent px-6 py-3 font-semibold text-[#0e1011] transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
-      href="#projects"
-    >
-      See my projects
-    </a>
-    <button
-      type="button"
-      data-opens="socials"
-      class="cursor-pointer rounded-xl border border-white/20 bg-[#0e1011]/78 px-6 py-3 font-semibold backdrop-blur-lg transition-colors hover:border-accent/60 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
-    >
+  <div class="mt-8 flex flex-wrap justify-center gap-4 max-md:mt-6 max-sm:w-full max-sm:flex-col max-sm:gap-3">
+    <Button href="#projects">See my projects</Button>
+    <Button variant="secondary" data-opens="socials" aria-haspopup="dialog">
       Find me online
-    </button>
+    </Button>
   </div>
 </section>

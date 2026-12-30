@@ -1,0 +1,20 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+// a link when it has an href, a button otherwise
+interface Props extends Omit<HTMLAttributes<"a">, "type"> {
+  variant?: "primary" | "secondary";
+}
+const { variant = "primary", class: className, href, ...attributes } = Astro.props;
+const variants = {
+  primary: "bg-accent text-surface hover:bg-accent-hover",
+  secondary: "border border-white/20 bg-surface/78 backdrop-blur-lg hover:border-accent/60 hover:text-accent",
+};
+const classes = ["focus-ring cursor-pointer rounded-xl px-6 py-3 font-semibold transition-colors", variants[variant], className];
+const Tag = href ? "a" : "button";
+const target = href ? { href } : { type: "button" as const };
+---
+
+<Tag class:list={classes} {...target} {...attributes}>
+  <slot />
+</Tag>

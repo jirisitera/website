@@ -1,9 +1,5 @@
----
-const background_color = "#080808";
----
-
-<div class="pointer-events-none fixed inset-0 min-h-screen overflow-x-hidden" style={`background-color: ${background_color};`}>
-  <canvas id="canvas" class="block h-full w-full" style="image-rendering: pixelated;"></canvas>
+<div class="pointer-events-none fixed inset-0 min-h-screen overflow-x-hidden bg-background">
+  <canvas id="canvas" aria-hidden="true" class="block h-full w-full" style="image-rendering: pixelated;"></canvas>
 </div>
 <script>
   import vertexSrc from "../shaders/vertex.glsl?raw";

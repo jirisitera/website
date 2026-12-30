@@ -1,24 +1,18 @@
 ---
 import Base from "../layouts/Base.astro";
-import Navbar from "../components/Navbar.astro";
 import Hero from "../components/Hero.astro";
 import About from "../components/About.astro";
 import Projects from "../components/Projects.astro";
 import Contact from "../components/Contact.astro";
-import Footer from "../components/Footer.astro";
 import Socials from "../components/Socials.astro";
 ---
 
-<Base>
-  <div class="relative mx-auto flex min-h-svh w-[calc(100%-2rem)] max-w-280 flex-col pt-8 leading-[1.6] text-foreground max-[760px]:pt-4">
-    <Navbar />
-    <Hero />
-    <div class="flex flex-col gap-16 pb-16 max-[760px]:gap-12 max-[760px]:pb-12">
-      <Projects />
-      <About />
-      <Contact />
-    </div>
-    <Footer />
-    <Socials />
+<Base title="japicraft.com">
+  <Hero />
+  <div class="flex flex-col gap-16 pb-16 max-md:gap-12 max-md:pb-12">
+    <Projects />
+    <About />
+    <Contact />
   </div>
+  <Socials />
 </Base>

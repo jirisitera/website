@@ -12,9 +12,9 @@ const variables: Record<string, string | number> = {
 const splashList = splashes.map((line) => line.replace(/\{(\w+)\}/g, (match, name) => String(variables[name] ?? match)));
 ---
 
-<nav class="flex items-center justify-between gap-4 rounded-3xl border border-white/20 bg-[#0e1011]/78 px-6 py-5 backdrop-blur-lg max-[760px]:px-5 max-[760px]:py-4">
+<header class="flex items-center justify-between gap-4 rounded-3xl border border-white/20 bg-surface/78 px-6 py-5 backdrop-blur-lg max-md:px-5 max-md:py-4">
   <a
-    class="group bg-linear-to-r from-warm via-white to-accent bg-clip-text font-[750] tracking-[-0.04em] transition-colors duration-300 hover:text-transparent focus-visible:rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+    class="group bg-linear-to-r from-warm via-white to-accent bg-clip-text font-[750] tracking-[-0.04em] transition-colors duration-300 hover:text-transparent focus-visible:rounded focus-ring"
     href="/"
   >
     japicraft<span class="text-foreground-muted transition-colors duration-300 group-hover:text-transparent">.com</span>
@@ -22,9 +22,9 @@ const splashList = splashes.map((line) => line.replace(/\{(\w+)\}/g, (match, nam
   <button
     id="splash"
     type="button"
-    class="cursor-pointer text-right text-sm text-foreground-muted max-[760px]:text-balance italic max-[760px]:text-xs transition-colors before:content-['“'] after:content-['”'] hover:text-accent focus-visible:rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+    class="cursor-pointer text-right text-sm text-foreground-muted max-md:text-balance italic max-md:text-xs transition-colors before:content-['“'] after:content-['”'] hover:text-accent focus-visible:rounded focus-ring"
   ></button>
-</nav>
+</header>
 <script define:vars={{ splashList }}>
   const splash = document.getElementById("splash");
   function showSplash() {

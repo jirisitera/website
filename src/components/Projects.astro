@@ -4,56 +4,69 @@ import { Image } from "astro:assets";
 import ProjectDialog from "./ProjectDialog.astro";
 
 interface Project {
+  // opens the matching dialog
+  id: string;
   name: string;
   description: string;
   details?: string;
   link: string;
   image?: string;
+  // describes the image in the dialog, on the card it is decorative
+  imageAlt?: string;
   tags?: string[];
   featured?: boolean;
 }
 const work: Project[] = [
   {
+    id: "project-mcrybar",
     name: "MCRybář",
     description: "Research and development on the largest Czech Minecraft server.",
     details:
       "My job was designing new minigames using innovative, never-before-seen techniques through resource packs. Also, development on custom server infrastructure and workflows.",
     link: "https://mcrybar.cz",
     image: "mcrybar",
+    imageAlt: "Lobby of the Defuse It minigame, with a Minecraft character in sunglasses on a sofa next to two empty player slots.",
     tags: ["Java", "GLSL shaders", "Workflows"],
     featured: true,
   },
   {
+    id: "project-golmc",
     name: "Game of Life in Minecraft",
     description:
       "Director and developer of a unique project designed to teach financial literacy, made in collaboration with the largest Czech bank, Česká Spořitelna.",
     link: "https://golmc.cz",
     tags: ["Java", "Web development", "Team management"],
     image: "golmc",
+    imageAlt: "Aerial view of a Minecraft city with a canal, modern apartment blocks and a grid of player plots around it.",
   },
   {
+    id: "project-nvias",
     name: "Nvias.org",
     description:
-      "Development on various projects, such ESPcraft or Future Factory. After-school courses utilizing Minecraft to teach basic coding and design concepts.",
+      "Development on various projects, such as ESPcraft or Future Factory. After-school courses utilizing Minecraft to teach basic coding and design concepts.",
     link: "https://nvias.org",
     tags: ["Python", "Work safety", "Teaching techniques"],
     image: "nvias",
+    imageAlt: "Cardboard boxes of the ESPcraft for IoT Minecraft kit, labeled Future Factory.",
   },
 ];
 const personal: Project[] = [
   {
+    id: "project-belladonna",
     name: "Belladonna",
     description:
       "A self-hosted SSH honeypot. Catch bots and port scanners with a containerized fake shell. Store data in PostgreSQL, then view it in Grafana.",
     link: "https://github.com/jirisitera/belladonna",
   },
   {
+    id: "project-visionary",
     name: "Visionary",
     description:
       "A unique way of interacting with computers. Use physical gestures to send data over MQTT to IoT devices and other services.",
     link: "https://jirisitera.github.io/vision/",
   },
   {
+    id: "project-devcraft",
     name: "Devcraft",
     description:
       "Spin up lots of Minecraft sessions easily with any loaders and mods. Can be used offline, without an account, on both Windows and Linux.",
@@ -65,21 +78,25 @@ const images = new Map(Object.entries(files).map(([path, file]) => [path.replace
 ---
 
 <section id="projects" class="scroll-mt-8">
-  <h2 class="mb-8 max-[760px]:mb-6 text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">Projects</h2>
-  <div class="grid grid-cols-2 gap-4 max-[760px]:grid-cols-1 max-[760px]:gap-3">
+  <h2 class="soft-shade-50 before:-inset-x-8 before:-inset-y-6 w-fit mb-8 max-md:mb-6 text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">
+    Projects
+  </h2>
+  <div class="grid grid-cols-2 gap-4 max-md:grid-cols-1 max-md:gap-3">
     {work.map((project) => {
-      const { name, description, link, image, tags, featured } = project;
+      const { id, name, description, link, image, tags, featured } = project;
       const screenshot = image ? images.get(image) : undefined;
       return (
         <>
           <a
             class:list={[
-              "group flex flex-col overflow-hidden rounded-3xl bg-[#0e1011]/78 backdrop-blur-lg transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent",
+              "group flex flex-col overflow-hidden rounded-3xl bg-surface/78 backdrop-blur-lg transition-colors focus-ring",
               featured
-                ? "col-span-2 border-2 border-accent/70 hover:border-warm max-[760px]:col-span-1 min-[760px]:flex-row-reverse"
+                ? "col-span-2 border-2 border-accent/70 hover:border-warm max-md:col-span-1 md:flex-row-reverse"
                 : "border border-white/20 hover:border-accent/60",
             ]}
             href={link}
+            data-opens={id}
+            aria-haspopup="dialog"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -89,18 +106,18 @@ const images = new Map(Object.entries(files).map(([path, file]) => [path.replace
                 alt=""
                 width={1100}
                 class:list={[
-                  "aspect-video object-cover transition-[filter] duration-500 pointer-fine:not-group-hover:grayscale",
-                  featured ? "w-full min-[760px]:w-3/5" : "w-full",
+                  "aspect-video object-cover transition-[filter] duration-500 pointer-fine:not-group-hover:not-group-focus-visible:grayscale",
+                  featured ? "w-full md:w-3/5" : "w-full",
                 ]}
               />
             )}
-            <div class:list={["flex flex-1 flex-col justify-end p-7 max-[760px]:p-6", featured && "min-[760px]:p-10"]}>
+            <div class:list={["flex flex-1 flex-col justify-end p-7 max-md:p-6", featured && "md:p-10"]}>
               {featured && <span class="mb-4 w-fit rounded-full bg-accent/15 px-3 py-1 text-sm font-medium text-accent">Newest</span>}
               <div class="flex items-baseline justify-between gap-4">
                 <h3 class:list={["font-semibold tracking-tight", featured ? "text-3xl sm:text-4xl" : "text-xl"]}>{name}</h3>
                 <span class="text-sm text-foreground-muted transition-colors group-hover:text-accent">Click for more!</span>
               </div>
-              <p class:list={["mt-2 text-foreground-dim", featured && "max-w-xl text-lg max-[760px]:text-base"]}>{description}</p>
+              <p class:list={["mt-2 text-foreground-dim", featured && "max-w-xl text-lg max-md:text-base"]}>{description}</p>
               {tags && <p class="mt-4 text-sm text-foreground-muted">{tags.join(" · ")}</p>}
             </div>
           </a>
@@ -109,19 +126,21 @@ const images = new Map(Object.entries(files).map(([path, file]) => [path.replace
       );
     })}
   </div>
-  <div class="soft-shade-50 before:-inset-x-6 mt-6 py-8 max-[760px]:mt-4 max-[760px]:py-6">
+  <div class="soft-shade-65 before:-inset-x-6 mt-6 py-8 max-md:mt-4 max-md:py-6">
     <h3 class="mb-2 text-2xl font-semibold tracking-tight">Personal projects</h3>
     <ul class="divide-y divide-white/10">
       {personal.map((project) => (
         <li>
           <a
-            class="group grid grid-cols-[1fr_2.5fr_auto] items-baseline gap-x-8 gap-y-1 py-5 focus-visible:rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent max-[760px]:grid-cols-[1fr_auto]"
+            class="group grid grid-cols-[1fr_2.5fr_auto] items-baseline gap-x-8 gap-y-1 py-5 focus-visible:rounded focus-ring max-md:grid-cols-[1fr_auto]"
             href={project.link}
+            data-opens={project.id}
+            aria-haspopup="dialog"
             target="_blank"
             rel="noopener noreferrer"
           >
             <h4 class="text-xl font-semibold tracking-tight transition-colors group-hover:text-accent">{project.name}</h4>
-            <div class="max-[760px]:order-last max-[760px]:col-span-2">
+            <div class="max-md:order-last max-md:col-span-2">
               <p class="text-foreground-dim">{project.description}</p>
               {project.tags && <p class="mt-1 text-sm text-foreground-muted">{project.tags.join(" · ")}</p>}
             </div>
