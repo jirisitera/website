@@ -13,14 +13,25 @@ const splashList = splashes.map((line) => line.replace(/\{(\w+)\}/g, (match, nam
 ---
 
 <nav class="flex items-center justify-between gap-4 rounded-3xl border border-white/20 bg-[#0e1011]/78 px-6 py-5 backdrop-blur-lg max-[760px]:px-5 max-[760px]:py-4">
-  <a class="font-[750] tracking-[-0.04em]">
-    japicraft<span class="text-foreground-muted">.com</span>
+  <a
+    class="group bg-linear-to-r from-warm via-white to-accent bg-clip-text font-[750] tracking-[-0.04em] transition-colors duration-300 hover:text-transparent focus-visible:rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+    href="/"
+  >
+    japicraft<span class="text-foreground-muted transition-colors duration-300 group-hover:text-transparent">.com</span>
   </a>
-  <span
+  <button
     id="splash"
-    class="text-right text-sm text-foreground-muted max-[760px]:text-balance italic max-[760px]:text-xs transition-colors before:content-['“'] after:content-['”'] hover:text-accent"
-  ></span>
+    type="button"
+    class="cursor-pointer text-right text-sm text-foreground-muted max-[760px]:text-balance italic max-[760px]:text-xs transition-colors before:content-['“'] after:content-['”'] hover:text-accent focus-visible:rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+  ></button>
 </nav>
 <script define:vars={{ splashList }}>
-  document.getElementById("splash").textContent = splashList[Math.floor(Math.random() * splashList.length)];
+  const splash = document.getElementById("splash");
+  function showSplash() {
+    // never show the same one twice in a row
+    const others = splashList.filter((line) => line !== splash.textContent);
+    splash.textContent = others[Math.floor(Math.random() * others.length)];
+  }
+  splash.addEventListener("click", showSplash);
+  showSplash();
 </script>

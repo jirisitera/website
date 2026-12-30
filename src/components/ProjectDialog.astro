@@ -1,0 +1,45 @@
+---
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+import Dialog from "./Dialog.astro";
+
+interface Props {
+  name: string;
+  description: string;
+  details?: string;
+  link: string;
+  screenshot?: ImageMetadata;
+  tags?: string[];
+  featured?: boolean;
+  centered?: boolean;
+}
+const { name, description, details, link, screenshot, tags, featured, centered } = Astro.props;
+---
+
+<Dialog label={name} zoom={centered ? "center" : "stretch"} class="max-w-4xl">
+  {screenshot && <Image src={screenshot} alt={`Screenshot of ${name}`} width={1100} class="aspect-video w-full object-cover" />}
+  <div class="p-10 max-[760px]:p-6">
+    {featured && <span class="mb-4 block w-fit rounded-full bg-accent/15 px-3 py-1 text-sm font-medium text-accent">Newest</span>}
+    <h3 class="text-3xl font-semibold tracking-tight sm:text-4xl">{name}</h3>
+    <p class="mt-3 text-lg text-foreground-soft max-[760px]:text-base">{description}</p>
+    {details && <p class="mt-4 text-foreground-dim">{details}</p>}
+    {tags && <p class="mt-4 text-sm text-foreground-muted">{tags.join(" · ")}</p>}
+    <div class="mt-8 flex flex-wrap gap-4 max-sm:flex-col max-sm:gap-3 max-sm:text-center">
+      <a
+        class="rounded-xl bg-accent px-6 py-3 font-semibold text-[#0e1011] transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+        href={link}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        View project ↗
+      </a>
+      <button
+        type="button"
+        data-close
+        class="cursor-pointer rounded-xl border border-white/20 px-6 py-3 font-semibold transition-colors hover:border-accent/60 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+      >
+        Close
+      </button>
+    </div>
+  </div>
+</Dialog>

@@ -1,19 +1,30 @@
 @import "tailwindcss";
 @theme static {
   --color-accent: #a9ccee;
-  --color-accent-hover: #d6c8ac;
-  --color-foreground: #f1eef0;
-  --color-foreground-soft: #dbd3d8;
+  --color-accent-hover: #c8dff5;
+  --color-warm: #d6c8ac;
+  --color-foreground: #ffffff;
+  --color-foreground-soft: #f0e5ec;
   --color-foreground-dim: #c5bdc2;
   --color-foreground-muted: #aba3a8;
+  --animate-slide-in: slide-in 400ms cubic-bezier(0.2, 0, 0, 1) both;
+  @keyframes slide-in {
+    from {
+      opacity: 0;
+      transform: translateY(1rem);
+    }
+  }
 }
 :root {
   font-family: "Space Grotesk", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
 }
 html {
   scrollbar-width: none;
+  /* the page stays put while a dialog is open */
+  &:has(dialog[open]) {
+    overflow: hidden;
+  }
 }
-/* a blurred dark shape behind a section that keeps its text readable, the number is its opacity in percent */
 @utility soft-shade-* {
   position: relative;
   isolation: isolate;

@@ -1,0 +1,65 @@
+---
+import Dialog from "./Dialog.astro";
+
+const socials: { name: string; value: string; link?: string }[] = [
+  { name: "Discord", value: "japicraft" },
+  { name: "Email", value: "contact@japicraft.com" },
+  { name: "GitHub", value: "jirisitera", link: "https://github.com/jirisitera" },
+  { name: "Steam", value: "jirisitera", link: "https://steamcommunity.com/id/jirisitera" },
+  { name: "YouTube", value: "japicraft", link: "https://www.youtube.com/@japicraft" },
+];
+const rowClass =
+  "group flex w-full cursor-pointer items-baseline gap-4 rounded-xl px-4 py-4 text-left transition-colors hover:bg-white/5 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent";
+---
+
+<Dialog id="socials" label="Find me online" zoom="opener" class="max-w-md">
+  <div class="p-6 max-[760px]:p-4">
+    <div class="mb-3 flex items-center justify-between gap-4 pl-4">
+      <h2 class="text-2xl font-semibold tracking-tight">Find me online</h2>
+      <button
+        type="button"
+        data-close
+        class="size-10 cursor-pointer rounded-xl text-foreground-muted transition-colors hover:bg-white/5 hover:text-accent focus-visible:outline-2 focus-visible:outline-accent"
+      >
+        ✕
+      </button>
+    </div>
+    <ul>
+      {socials.map(({ name, value, link }, index) => (
+        <li class="animate-slide-in motion-reduce:animate-none" style={`animation-delay: ${120 + index * 70}ms;`}>
+          {link ? (
+            <a class={rowClass} href={link} target="_blank" rel="noopener noreferrer">
+              <span class="font-semibold transition-colors group-hover:text-accent">{name}</span>
+              <span class="ml-auto min-w-0 truncate text-foreground-dim">{value}</span>
+              <span class="w-16 shrink-0 text-right text-sm text-foreground-muted">Open ↗</span>
+            </a>
+          ) : (
+            <button type="button" class={rowClass} data-copy={value}>
+              <span class="font-semibold transition-colors group-hover:text-accent">{name}</span>
+              <span class="ml-auto min-w-0 truncate text-foreground-dim">{value}</span>
+              <span class="w-16 shrink-0 text-right text-sm text-foreground-muted" aria-live="polite">
+                Copy
+              </span>
+            </button>
+          )}
+        </li>
+      ))}
+    </ul>
+  </div>
+</Dialog>
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>("[data-copy]")) {
+    const status = button.querySelector("[aria-live]")!;
+    let timer: number | undefined;
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy!);
+        status.textContent = "Copied!";
+      } catch {
+        status.textContent = "Failed";
+      }
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => (status.textContent = "Copy"), 2000);
+    });
+  }
+</script>

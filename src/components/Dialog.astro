@@ -1,0 +1,96 @@
+---
+interface Props {
+  label: string;
+  // elements with a matching data-opens attribute open the dialog, without an id the element right before it does
+  id?: string;
+  // stretch: grows out of the opener's exact shape, opener: grows from where the opener is, center: grows from the middle of the screen
+  zoom: "stretch" | "opener" | "center";
+  class?: string;
+}
+const { label, id, zoom, class: className } = Astro.props;
+---
+
+<dialog
+  id={id}
+  data-zoom={zoom}
+  data-lenis-prevent
+  class:list={[
+    "m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] overflow-y-auto overscroll-contain rounded-3xl border border-white/20 bg-[#0e1011] text-left text-foreground backdrop:bg-[#080808]/80",
+    className,
+  ]}
+>
+  <slot />
+</dialog>
+<script>
+  const DURATION = 350;
+  function getStartTransform(dialog: HTMLDialogElement, opener: Element) {
+    if (dialog.dataset.zoom === "center") {
+      return "scale(0.6)";
+    }
+    const from = opener.getBoundingClientRect();
+    const to = dialog.getBoundingClientRect();
+    const x = from.left + from.width / 2 - (to.left + to.width / 2);
+    const y = from.top + from.height / 2 - (to.top + to.height / 2);
+    const scale = dialog.dataset.zoom === "stretch" ? `${from.width / to.width}, ${from.height / to.height}` : "0.3";
+    return `translate(${x}px, ${y}px) scale(${scale})`;
+  }
+  // zooms the dialog in, or back out in reverse
+  function zoom(dialog: HTMLDialogElement, opener: Element, direction: "normal" | "reverse") {
+    const start = { opacity: 0, transform: getStartTransform(dialog, opener) };
+    const end = { opacity: 1, transform: "none" };
+    const options: KeyframeAnimationOptions = { duration: DURATION, easing: "cubic-bezier(0.2, 0, 0, 1)", direction, fill: "both" };
+    return [
+      dialog.animate([start, end], options),
+      dialog.animate([{ opacity: 0 }, { opacity: 1 }], { ...options, pseudoElement: "::backdrop" }),
+    ];
+  }
+  for (const dialog of document.querySelectorAll<HTMLDialogElement>("dialog[data-zoom]")) {
+    const openers = dialog.id ? document.querySelectorAll(`[data-opens="${dialog.id}"]`) : [dialog.previousElementSibling];
+    let opener: Element;
+    let closing = false;
+    let animations: Animation[] = [];
+
+    function stopAnimations() {
+      animations.forEach((animation) => animation.cancel());
+      animations = [];
+    }
+    function open(event: Event) {
+      // links still open in a new tab or window with a modifier key held
+      if (event instanceof MouseEvent && (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)) {
+        return;
+      }
+      event.preventDefault();
+      opener = event.currentTarget as Element;
+      dialog.showModal();
+      dialog.scrollTop = 0;
+      animations = zoom(dialog, opener, "normal");
+      animations[0].finished.then(stopAnimations, () => {});
+    }
+    function close() {
+      if (closing) {
+        return;
+      }
+      closing = true;
+      stopAnimations();
+      animations = zoom(dialog, opener, "reverse");
+      animations[0].finished.finally(() => {
+        dialog.close();
+        stopAnimations();
+        closing = false;
+      });
+    }
+    openers.forEach((element) => element?.addEventListener("click", open));
+    dialog.querySelector("[data-close]")?.addEventListener("click", close);
+    dialog.addEventListener("cancel", (event) => {
+      event.preventDefault();
+      close();
+    });
+    dialog.addEventListener("click", (event) => {
+      // the content covers the whole dialog, so only the area around it is outside
+      const { left, right, top, bottom } = dialog.getBoundingClientRect();
+      if (event.detail && (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom)) {
+        close();
+      }
+    });
+  }
+</script>

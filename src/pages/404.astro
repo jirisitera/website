@@ -7,17 +7,145 @@ import Footer from "../components/Footer.astro";
 <Base title="404 | japicraft.com">
   <div class="relative mx-auto flex min-h-svh w-[calc(100%-2rem)] max-w-280 flex-col pt-8 leading-[1.6] text-foreground max-[760px]:pt-4">
     <Navbar />
-    <section class="my-6 flex flex-1 flex-col items-center justify-center py-16 text-center sm:my-8 sm:py-24">
-      <p class="text-[clamp(6rem,22vw,12rem)] leading-none font-bold tracking-[-0.08em] text-accent">404</p>
-      <h1 class="mt-6 text-3xl font-semibold tracking-[-0.04em] sm:text-5xl">Page not found</h1>
-      <p class="mt-4 max-w-md text-base text-foreground-dim sm:text-lg">You shouldn't be here... and yet you are. Strange.</p>
-      <a
-        class="mt-8 inline-flex min-h-12 items-center justify-center rounded-xl bg-accent px-6 py-3 font-semibold text-[#0e1011] transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
-        href="/"
+    <section class="soft-shade-33 before:rounded-[50%] my-6 flex flex-1 flex-col items-center justify-center py-8 text-center">
+      <button
+        id="life"
+        type="button"
+        class="w-full max-w-2xl cursor-pointer focus-visible:rounded-3xl focus-visible:outline-2 focus-visible:outline-accent"
       >
-        Back to home
-      </a>
+        <canvas class="block aspect-56/24 w-full"></canvas>
+      </button>
+      <h1 class="text-3xl font-semibold tracking-[-0.04em] sm:text-5xl">This page doesn't exist</h1>
+      <p class="mt-4 max-w-md text-balance text-base text-foreground-dim sm:text-lg">
+        Can't find what you're looking for?
+        <br />
+        Try searching from home, or contact me about it.
+        <br />
+        Alternatively, click on the 404 for a surprise!
+      </p>
+      <div class="mt-8 flex flex-wrap justify-center gap-4 max-sm:w-full max-sm:flex-col max-sm:gap-3">
+        <a
+          class="rounded-xl bg-accent px-6 py-3 font-semibold text-[#0e1011] transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+          href="/"
+        >
+          Back to home
+        </a>
+      </div>
     </section>
     <Footer />
   </div>
 </Base>
+<script>
+  // this exact size keeps the pattern going for about 1000 generations before it settles
+  const COLUMNS = 56;
+  const ROWS = 24;
+  const CELL_SIZE = 24;
+  const CELL_GAP = 3;
+  const STEP_INTERVAL = 120;
+  const REDUCED_STEP_INTERVAL = 600;
+  // how much of a dead cell's glow is left after each generation
+  const FADE = 0.35;
+
+  const FOUR = ["11011", "11011", "11011", "11111", "00011", "00011", "00011"];
+  const ZERO = ["11111", "11011", "11011", "11011", "11011", "11011", "11111"];
+  const PATTERN = FOUR.map((row, i) => [row, ZERO[i], row].join("00"));
+  // how many cells wide and tall each cell of the pattern is
+  const SCALE = 2;
+
+  function createStart() {
+    const cells = new Uint8Array(COLUMNS * ROWS);
+    const width = PATTERN[0].length * SCALE;
+    const height = PATTERN.length * SCALE;
+    const left = (COLUMNS - width) / 2;
+    const top = (ROWS - height) / 2;
+    for (let y = 0; y < height; y++) {
+      for (let x = 0; x < width; x++) {
+        cells[(top + y) * COLUMNS + left + x] = Number(PATTERN[Math.floor(y / SCALE)][Math.floor(x / SCALE)]);
+      }
+    }
+    return cells;
+  }
+  // the edges wrap around, so whatever leaves on one side comes back on the other
+  function nextGeneration(cells: Uint8Array) {
+    return cells.map((alive, index) => {
+      const x = index % COLUMNS;
+      const y = Math.floor(index / COLUMNS);
+      let neighbors = -alive;
+      for (let dy = -1; dy <= 1; dy++) {
+        for (let dx = -1; dx <= 1; dx++) {
+          neighbors += cells[((y + dy + ROWS) % ROWS) * COLUMNS + ((x + dx + COLUMNS) % COLUMNS)];
+        }
+      }
+      return neighbors === 3 || (neighbors === 2 && alive) ? 1 : 0;
+    });
+  }
+  function initLife(button: HTMLButtonElement, canvas: HTMLCanvasElement, context: CanvasRenderingContext2D) {
+    canvas.width = COLUMNS * CELL_SIZE;
+    canvas.height = ROWS * CELL_SIZE;
+    const styles = getComputedStyle(document.documentElement);
+    const gradient = context.createLinearGradient(0, 0, canvas.width, 0);
+    gradient.addColorStop(0.15, styles.getPropertyValue("--color-warm").trim());
+    gradient.addColorStop(0.5, "#ffffff");
+    gradient.addColorStop(0.85, styles.getPropertyValue("--color-accent").trim());
+    context.fillStyle = gradient;
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let cells = createStart();
+    let glow = Float32Array.from(cells);
+    let timer: number | undefined;
+
+    function draw() {
+      context.clearRect(0, 0, canvas.width, canvas.height);
+      glow.forEach((strength, index) => {
+        if (strength < 0.05) {
+          return;
+        }
+        context.globalAlpha = strength;
+        const x = (index % COLUMNS) * CELL_SIZE;
+        const y = Math.floor(index / COLUMNS) * CELL_SIZE;
+        context.fillRect(x, y, CELL_SIZE - CELL_GAP, CELL_SIZE - CELL_GAP);
+      });
+    }
+    function step() {
+      cells = nextGeneration(cells);
+      glow = glow.map((strength, index) => (cells[index] ? 1 : strength * FADE));
+      draw();
+    }
+    function toggle() {
+      if (timer === undefined) {
+        step();
+        timer = window.setInterval(step, reducedMotion.matches ? REDUCED_STEP_INTERVAL : STEP_INTERVAL);
+      } else {
+        window.clearInterval(timer);
+        timer = undefined;
+        cells = createStart();
+        glow = Float32Array.from(cells);
+        draw();
+      }
+    }
+    // moving the mouse over a running game brings cells to life
+    function paint(event: PointerEvent) {
+      if (timer === undefined || event.pointerType === "touch") {
+        return;
+      }
+      const rect = canvas.getBoundingClientRect();
+      const x = Math.floor(((event.clientX - rect.left) / rect.width) * COLUMNS);
+      const y = Math.floor(((event.clientY - rect.top) / rect.height) * ROWS);
+      if (x < 0 || x >= COLUMNS || y < 0 || y >= ROWS) {
+        return;
+      }
+      cells[y * COLUMNS + x] = 1;
+      glow[y * COLUMNS + x] = 1;
+      draw();
+    }
+    button.addEventListener("click", toggle);
+    canvas.addEventListener("pointermove", paint);
+    draw();
+  }
+  const button = document.getElementById("life");
+  const canvas = button?.querySelector("canvas");
+  const context = canvas?.getContext("2d");
+  if (button instanceof HTMLButtonElement && canvas && context) {
+    initLife(button, canvas, context);
+  }
+</script>
