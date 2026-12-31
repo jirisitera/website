@@ -23,7 +23,7 @@ const work: Project[] = [
       "My job was designing new minigames using innovative, never-before-seen techniques through resource packs. Also, development on custom server infrastructure and workflows.",
     link: "https://mcrybar.cz",
     image: "mcrybar",
-    imageAlt: "Lobby of the Defuse It minigame, with a Minecraft character in sunglasses on a sofa next to two empty player slots.",
+    imageAlt: "Lobby of the DefuseIt minigame on MCRybář.",
     tags: ["Java", "GLSL shaders", "Workflows"],
     featured: true,
   },
@@ -35,7 +35,7 @@ const work: Project[] = [
     link: "https://golmc.cz",
     tags: ["Java", "Web development", "Team management"],
     image: "golmc",
-    imageAlt: "Aerial view of a Minecraft city with a canal, modern apartment blocks and a grid of player plots around it.",
+    imageAlt: "The spawn area of the Game of Life in Minecraft server.",
   },
   {
     id: "project-nvias",
@@ -45,7 +45,7 @@ const work: Project[] = [
     link: "https://nvias.org",
     tags: ["Python", "Work safety", "Teaching techniques"],
     image: "nvias",
-    imageAlt: "Cardboard boxes of the ESPcraft for IoT Minecraft kit, labeled Future Factory.",
+    imageAlt: "ESPcraft for IoT Minecraft kits.",
   },
 ];
 const personal: Project[] = [
@@ -53,8 +53,11 @@ const personal: Project[] = [
     id: "project-belladonna",
     name: "Belladonna",
     description:
-      "A self-hosted SSH honeypot. Catch bots and port scanners with a containerized fake shell. Store data in PostgreSQL, then view it in Grafana.",
-    link: "https://github.com/jirisitera/belladonna",
+      "A self-hosted SSH honeypot. Catch bots and port scanners with a containerized fake shell. Store data in PostgreSQL, then show it on a cool website.",
+    link: "https://belladonna.japicraft.com",
+    image: "belladonna",
+    imageAlt: "Belladonna website preview.",
+    featured: true,
   },
   {
     id: "project-visionary",
@@ -62,6 +65,8 @@ const personal: Project[] = [
     description:
       "A unique way of interacting with computers. Use physical gestures to send data over MQTT to IoT devices and other services.",
     link: "https://jirisitera.github.io/vision/",
+    image: "visionary",
+    imageAlt: "Visionary website preview.",
   },
   {
     id: "project-devcraft",
@@ -69,85 +74,70 @@ const personal: Project[] = [
     description:
       "Spin up lots of Minecraft sessions easily with any loaders and mods. Can be used offline, without an account, on both Windows and Linux.",
     link: "https://github.com/jirisitera/devcraft",
+    image: "devcraft",
+    imageAlt: "Devcraft GitHub repository preview.",
   },
+];
+const sections = [
+  { title: "Projects I've worked on", projects: work },
+  { title: "My personal projects", projects: personal },
 ];
 const files = import.meta.glob<{ default: ImageMetadata }>("../assets/projects/*.{png,jpg,jpeg,webp,avif}", { eager: true });
 const images = new Map(Object.entries(files).map(([path, file]) => [path.replace(/^.*\/|\.\w+$/g, ""), file.default]));
 ---
 
 <section id="projects" class="scroll-mt-8">
-  <h2 class="soft-shade-50 before:-inset-x-8 before:-inset-y-6 w-fit mb-8 max-md:mb-6 text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">
-    Projects
-  </h2>
-  <div class="grid grid-cols-2 gap-4 max-md:grid-cols-1 max-md:gap-3">
-    {work.map((project) => {
-      const { id, name, description, link, image, tags, featured } = project;
-      const screenshot = image ? images.get(image) : undefined;
-      return (
-        <>
-          <a
-            class:list={[
-              "group flex flex-col overflow-hidden rounded-3xl bg-surface/78 backdrop-blur-lg transition-colors focus-ring",
-              featured
-                ? "col-span-2 border-2 border-accent/70 hover:border-warm max-md:col-span-1 md:flex-row-reverse"
-                : "border border-white/20 hover:border-accent/60",
-            ]}
-            href={link}
-            data-opens={id}
-            aria-haspopup="dialog"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {screenshot && (
-              <Image
-                src={screenshot}
-                alt=""
-                width={1100}
-                priority={featured}
+  {sections.map(({ title, projects }) => (
+    <>
+      <h2 class="soft-shade-50 before:-inset-x-8 before:-inset-y-6 px-10 w-fit mt-20 mb-10 max-md:mb-6 text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">
+        {title}
+      </h2>
+      <div class="grid grid-cols-2 gap-4 max-md:grid-cols-1 max-md:gap-3">
+        {projects.map((project) => {
+          const { id, name, description, link, image, tags, featured } = project;
+          const screenshot = image ? images.get(image) : undefined;
+          return (
+            <>
+              <a
                 class:list={[
-                  "aspect-video object-cover transition-[filter] duration-500 pointer-fine:not-group-hover:not-group-focus-visible:grayscale",
-                  featured ? "w-full md:w-3/5" : "w-full",
+                  "group flex flex-col overflow-hidden rounded-3xl bg-surface/78 backdrop-blur-lg transition-colors focus-ring",
+                  featured
+                    ? "col-span-2 border-2 border-accent/70 hover:border-warm max-md:col-span-1 md:flex-row-reverse"
+                    : "border border-white/20 hover:border-accent/60",
                 ]}
-              />
-            )}
-            <div class:list={["flex flex-1 flex-col justify-end p-7 max-md:p-6", featured && "md:p-10"]}>
-              {featured && <span class="mb-4 w-fit rounded-full bg-accent/15 px-3 py-1 text-sm font-medium text-accent">Newest</span>}
-              <div class="flex items-baseline justify-between gap-4">
-                <h3 class:list={["font-semibold tracking-tight", featured ? "text-3xl sm:text-4xl" : "text-xl"]}>{name}</h3>
-                <span class="text-sm text-foreground-muted transition-colors group-hover:text-accent">Click for more!</span>
-              </div>
-              <p class:list={["mt-2 text-foreground-dim", featured && "max-w-xl text-lg max-md:text-base"]}>{description}</p>
-              {tags && <p class="mt-4 text-sm text-foreground-muted">{tags.join(" · ")}</p>}
-            </div>
-          </a>
-          <ProjectDialog {...project} screenshot={screenshot} centered={featured} />
-        </>
-      );
-    })}
-  </div>
-  <div class="soft-shade-65 before:-inset-x-6 mt-6 py-8 max-md:mt-4 max-md:py-6">
-    <h3 class="mb-2 text-2xl font-semibold tracking-tight">Personal projects</h3>
-    <ul class="divide-y divide-white/10">
-      {personal.map((project) => (
-        <li>
-          <a
-            class="group grid grid-cols-[1fr_2.5fr_auto] items-baseline gap-x-8 gap-y-1 py-5 focus-visible:rounded focus-ring max-md:grid-cols-[1fr_auto]"
-            href={project.link}
-            data-opens={project.id}
-            aria-haspopup="dialog"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <h4 class="text-xl font-semibold tracking-tight transition-colors group-hover:text-accent">{project.name}</h4>
-            <div class="max-md:order-last max-md:col-span-2">
-              <p class="text-foreground-dim">{project.description}</p>
-              {project.tags && <p class="mt-1 text-sm text-foreground-muted">{project.tags.join(" · ")}</p>}
-            </div>
-            <span class="text-sm text-foreground-muted transition-colors group-hover:text-accent">Click for more!</span>
-          </a>
-          <ProjectDialog {...project} centered />
-        </li>
-      ))}
-    </ul>
-  </div>
+                href={link}
+                data-opens={id}
+                aria-haspopup="dialog"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {screenshot && (
+                  <Image
+                    src={screenshot}
+                    alt=""
+                    width={1100}
+                    priority={featured}
+                    class:list={[
+                      "aspect-video object-cover transition-[filter] duration-500 pointer-fine:not-group-hover:not-group-focus-visible:grayscale",
+                      featured ? "w-full md:w-3/5" : "w-full",
+                    ]}
+                  />
+                )}
+                <div class:list={["flex flex-1 flex-col justify-end p-7 max-md:p-6", featured && "md:p-10"]}>
+                  {featured && <span class="mb-4 w-fit rounded-full bg-accent/15 px-3 py-1 text-sm font-medium text-accent">Newest</span>}
+                  <div class="flex items-baseline justify-between gap-4">
+                    <h3 class:list={["font-semibold tracking-tight", featured ? "text-3xl sm:text-4xl" : "text-xl"]}>{name}</h3>
+                    <span class="text-2xl text-foreground-muted transition-colors group-hover:text-accent">↗</span>
+                  </div>
+                  <p class:list={["mt-2 text-foreground-dim", featured && "max-w-xl text-lg max-md:text-base"]}>{description}</p>
+                  {tags && <p class="mt-4 text-sm text-foreground-muted">{tags.join(" · ")}</p>}
+                </div>
+              </a>
+              <ProjectDialog {...project} screenshot={screenshot} centered={featured} />
+            </>
+          );
+        })}
+      </div>
+    </>
+  ))}
 </section>
